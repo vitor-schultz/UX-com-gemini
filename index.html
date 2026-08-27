@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal da Melhor Idade - Acessibilidade</title>
+    <!-- Tailwind CSS CDN para estilização moderna e limpa -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome para ícones acessíveis -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --base-font-size: 20px;
+            --bg-color: #f8fafc;
+            --text-color: #0f172a;
+            --card-bg: #ffffff;
+            --border-color: #cbd5e1;
+            --primary-color: #1e40af;
+        }
+
+        /* Suporte a Alto Contraste */
+        body.high-contrast {
+            --bg-color: #000000;
+            --text-color: #ffff00;
+            --card-bg: #121212;
+            --border-color: #ffff00;
+            --primary-color: #ffff00;
+        }
+
+        html {
+            font-size: var(--base-font-size);
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+            line-height: 1.6;
+        }
+
+        /* Botões de acessibilidade destacados */
+        .btn-access {
+            min-height: 52px;
+            min-width: 52px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: transform 0.1s, background-color 0.2s;
+        }
+
+        .btn-access:active {
+            transform: scale(0.96);
+        }
+
+        /* Modal de Emergência com Controle via Checkbox Pure CSS/HTML + JS Fallback */
+        #modal-toggle {
+            display: none;
+        }
+
+        #modal-toggle:checked ~ #emergency-modal {
+            display: flex;
+        }
+
+        .custom-card {
+            background-color: var(--card-bg);
+            border: 3px solid var(--border-color);
+            border-radius: 16px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- Input invisível para abrir/fechar o modal de emergência sem complicações -->
+    <input type="checkbox" id="modal-toggle" aria-hidden="true">
+
+    <!-- BARRA FIXA DE ACESSIBILIDADE E EMERGÊNCIA -->
+    <header role="banner" class="sticky top-0 z-40 bg-slate-900 text-white p-4 shadow-lg border-b-4 border-yellow-400">
+        <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-4">
+            
+            <!-- Título / Logotipo do Portal -->
+            <div class="flex items-center space-x-3">
+                <i class="fa-solid fa-heart-pulse text-red-500 text-3xl" aria-hidden="true"></i>
+                <h1 class="text-2xl font-extrabold tracking-wide">Portal Apoio Fácil</h1>
+            </div>
+
+            <!-- MENU DE ACESSIBILIDADE (Fonte, Voz, Contraste) -->
+            <nav aria-label="Menu de Acessibilidade" class="flex flex-wrap items-center gap-3">
+                
+                <!-- Diminuir Fonte -->
+                <button onclick="changeFontSize(-2)" class="btn-access bg-slate-700 hover:bg-slate-600 text-white px-3 py-2 text-xl" title="Diminuir o tamanho do texto" aria-label="Diminuir texto A menos">
+                    <span aria-hidden="true">A-</span>
+                </button>
+
+                <!-- Restaurar Fonte -->
+                <button onclick="resetFontSize()" class="btn-access bg-slate-700 hover:bg-slate-600 text-white px-3 py-2 text-lg" title="Tamanho normal de texto" aria-label="Tamanho normal do texto">
+                    <span aria-hidden="true">A</span>
+                </button>
+
+                <!-- Aumentar Fonte -->
+                <button onclick="changeFontSize(2)" class="btn-access bg-slate-700 hover:bg-slate-600 text-white px-3 py-2 text-2xl" title="Aumentar o tamanho do texto" aria-label="Aumentar texto A mais">
+                    <span aria-hidden="true">A+</span>
+                </button>
+
+                <!-- Leitura em Voz Alta -->
+                <button id="btn-read" onclick="toggleReadAloud()" class="btn-access bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 gap-2 text-lg" title="Ouvir o texto da página em voz alta" aria-label="Ouvir conteúdo da página">
+                    <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+                    <span>Ouvir Página</span>
+                </button>
+
+                <!-- Alternar Contraste -->
+                <button onclick="toggleContrast()" class="btn-access bg-amber-500 hover:bg-amber-400 text-slate-950 px-3 py-2 font-bold text-lg" title="Alternar Alto Contraste" aria-label="Alternar Alto Contraste">
+                    <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+                </button>
+
+                <!-- BOTÃO DE EMERGÊNCIA Destaque Máximo -->
+                <label for="modal-toggle" class="btn-access bg-red-600 hover:bg-red-700 text-white font-black px-6 py-3 cursor-pointer text-xl animate-pulse flex items-center gap-2 border-2 border-white shadow-xl" role="button" tabindex="0" aria-label="Abrir opções de Emergência">
+                    <i class="fa-solid fa-phone-volume text-2xl" aria-hidden="true"></i>
+                    <span>EMERGÊNCIA</span>
+                </label>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL DA PÁGINA -->
+    <main id="main-content" class="max-w-5xl mx-auto p-6 flex-grow w-full space-y-8" role="main">
+        
+        <!-- Cartão de Boas-Vindas -->
+        <section class="custom-card p-6 md:p-8 bg-blue-50 border-l-8 border-l-blue-600 shadow-md">
+            <h2 class="text-3xl font-bold mb-3 text-blue-900">Olá! Seja muito bem-vindo(a).</h2>
+            <p class="text-xl leading-relaxed">
+                Este site foi construído para facilitar o seu dia a dia. Aqui você pode encontrar contatos importantes, dicas úteis e utilizar nossos botões no topo para aumentar a letra ou escutar o texto em voz alta.
+            </p>
+        </section>
+
+        <!-- SEÇÃO DE SERVIÇOS E UTILIDADES -->
+        <section aria-labelledby="sec-atividades">
+            <h3 id="sec-atividades" class="text-2xl font-bold mb-6 underline decoration-blue-600 decoration-4 underline-offset-8">
+                Atalhos Rápidos e Utilitários
+            </h3>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                
+                <!-- Card 1: Remédios e Saúde -->
+                <article class="custom-card p-6 hover:shadow-lg transition">
+                    <div class="flex items-center gap-4 mb-4 text-emerald-600">
+                        <i class="fa-solid fa-pills text-4xl" aria-hidden="true"></i>
+                        <h4 class="text-2xl font-bold">Meus Medicamentos</h4>
+                    </div>
+                    <p class="mb-4">Consulte o horário de tomada dos seus remédios e mantenha sua rotina de saúde organizada.</p>
+                    <button onclick="speakText('Aviso de medicamentos: Mantenha sempre seus remédios organizados perto da água.')" class="btn-access bg-emerald-700 text-white w-full py-3 text-lg font-bold hover:bg-emerald-800">
+                        <i class="fa-solid fa-bell mr-2" aria-hidden="true"></i> Lembrar Horários
+                    </button>
+                </article>
+
+                <!-- Card 2: Agenda de Consultas -->
+                <article class="custom-card p-6 hover:shadow-lg transition">
+                    <div class="flex items-center gap-4 mb-4 text-purple-600">
+                        <i class="fa-solid fa-user-doctor text-4xl" aria-hidden="true"></i>
+                        <h4 class="text-2xl font-bold">Consultas e Médicos</h4>
+                    </div>
+                    <p class="mb-4">Veja a data das suas próximas consultas e telefones das suas clínicas cadastradas.</p>
+                    <button onclick="speakText('Consultas: Lembre-se de levar seus exames e documento com foto na consulta.')" class="btn-access bg-purple-700 text-white w-full py-3 text-lg font-bold hover:bg-purple-800">
+                        <i class="fa-solid fa-calendar-check mr-2" aria-hidden="true"></i> Ver Minha Agenda
+                    </button>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- DICAS DE SEGURANÇA E ACESSIBILIDADE -->
+        <section class="custom-card p-6 bg-amber-50 border-amber-300">
+            <h3 class="text-2xl font-bold text-amber-900 mb-3 flex items-center gap-3">
+                <i class="fa-solid fa-lightbulb text-amber-600" aria-hidden="true"></i>
+                Precisa de Socorro ou Ajuda Imediata?
+            </h3>
+            <p class="text-xl">
+                Em qualquer momento, clique no botão vermelho <strong>"EMERGÊNCIA"</strong> localizado no canto superior direito para ligar para a Polícia, Bombeiros ou chamar uma pessoa de sua confiança no WhatsApp.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- MODAL DE EMERGÊNCIA (Abre ao clicar no Botão Vermelho de Emergência) -->
+    <div id="emergency-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden justify-center items-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        
+        <div class="bg-white text-slate-900 w-full max-w-xl rounded-2xl p-6 md:p-8 border-4 border-red-600 shadow-2xl relative space-y-6">
+            
+            <!-- Botão para Fechar o Modal -->
+            <label for="modal-toggle" class="absolute top-4 right-4 bg-slate-200 hover:bg-slate-300 rounded-full w-12 h-12 flex items-center justify-center font-bold text-2xl cursor-pointer" aria-label="Fechar janela de emergência">
+                ✕
+            </label>
+
+            <!-- Cabeçalho do Modal -->
+            <div class="text-center border-b pb-4">
+                <i class="fa-solid fa-triangle-exclamation text-red-600 text-5xl mb-2" aria-hidden="true"></i>
+                <h2 id="modal-title" class="text-3xl font-extrabold text-red-600">Contatos de Emergência</h2>
+                <p class="text-slate-600 text-lg mt-1">Clique em uma das opções abaixo para realizar a ligação imediata:</p>
+            </div>
+
+            <!-- Lista de Telefones de Emergência -->
+            <div class="space-y-4">
+                
+                <!-- POLÍCIA MILITAR -->
+                <a href="tel:190" class="btn-access bg-blue-700 hover:bg-blue-800 text-white w-full py-4 px-6 text-xl flex justify-between items-center no-underline shadow-md border-2 border-blue-900">
+                    <div class="flex items-center gap-4">
+                        <i class="fa-solid fa-shield-halved text-3xl" aria-hidden="true"></i>
+                        <span class="font-bold">POLÍCIA MILITAR</span>
+                    </div>
+                    <span class="bg-blue-900 px-4 py-1 rounded-lg font-black text-2xl">190</span>
+                </a>
+
+                <!-- BOMBEIROS / SAMU -->
+                <a href="tel:193" class="btn-access bg-red-700 hover:bg-red-800 text-white w-full py-4 px-6 text-xl flex justify-between items-center no-underline shadow-md border-2 border-red-900">
+                    <div class="flex items-center gap-4">
+                        <i class="fa-solid fa-truck-medical text-3xl" aria-hidden="true"></i>
+                        <span class="font-bold">BOMBEIROS (SOCORRO)</span>
+                    </div>
+                    <span class="bg-red-900 px-4 py-1 rounded-lg font-black text-2xl">193</span>
+                </a>
+
+                <!-- WHATSAPP DE PESSOA DE CONFIANÇA -->
+                <!-- Nota: Substitua o número 5500999999999 pelo número real da pessoa -->
+                <a href="https://wa.me/5500999999999?text=Olá!%20Estou%20precisando%20de%20ajuda%20urgente." target="_blank" rel="noopener noreferrer" class="btn-access bg-emerald-600 hover:bg-emerald-700 text-white w-full py-4 px-6 text-xl flex justify-between items-center no-underline shadow-md border-2 border-emerald-800">
+                    <div class="flex items-center gap-4">
+                        <i class="fa-brands fa-whatsapp text-4xl" aria-hidden="true"></i>
+                        <div class="text-left">
+                            <span class="block font-bold">Pessoa de Confiança</span>
+                            <span class="text-sm font-normal text-emerald-100">Enviar Mensagem WhatsApp</span>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-comment-dots text-2xl" aria-hidden="true"></i>
+                </a>
+
+            </div>
+
+            <!-- Botão de Fechar no Rodapé -->
+            <div class="pt-2 text-center">
+                <label for="modal-toggle" class="btn-access bg-slate-600 hover:bg-slate-700 text-white px-8 py-3 text-lg font-bold cursor-pointer inline-block">
+                    Voltar / Cancelar
+                </label>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- RODAPÉ DA PÁGINA -->
+    <footer role="contentinfo" class="bg-slate-900 text-white text-center p-6 border-t-4 border-slate-700 mt-8">
+        <p class="text-lg">Portal da Melhor Idade &copy; 2026 - Desenvolvido com foco total em Acessibilidade.</p>
+    </footer>
+
+    <!-- SCRIPT DE INTERAÇÕES DE ACESSIBILIDADE -->
+    <script>
+        // Variável de controle de tamanho da fonte
+        let currentFontSize = 20;
+
+        // Alterar o tamanho global da fonte da página
+        function changeFontSize(delta) {
+            currentFontSize += delta;
+            if (currentFontSize < 16) currentFontSize = 16;
+            if (currentFontSize > 32) currentFontSize = 32;
+            document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
+            speakText(`Tamanho da fonte alterado para ${currentFontSize} pixels`);
+        }
+
+        // Restaurar fonte inicial
+        function resetFontSize() {
+            currentFontSize = 20;
+            document.documentElement.style.setProperty('--base-font-size', '20px');
+            speakText("Tamanho da fonte restaurado");
+        }
+
+        // Alternar modo de Alto Contraste
+        function toggleContrast() {
+            document.body.classList.toggle('high-contrast');
+            const isContrast = document.body.classList.contains('high-contrast');
+            speakText(isContrast ? "Alto contraste ativado" : "Alto contraste desativado");
+        }
+
+        // Sintetizador de Voz (Leitura em Voz Alta)
+        let isReading = false;
+        
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); // Para fala anterior se houver
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'pt-BR';
+                utterance.rate = 0.95; // Velocidade ligeiramente reduzida para idosos
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function toggleReadAloud() {
+            if ('speechSynthesis' in window) {
+                if (window.speechSynthesis.speaking) {
+                    window.speechSynthesis.cancel();
+                    document.getElementById('btn-read').innerText = 'Ouvir Página';
+                } else {
+                    const mainText = document.getElementById('main-content').innerText;
+                    speakText(mainText);
+                    document.getElementById('btn-read').innerText = 'Parar Leitura';
+                }
+            } else {
+                alert('Seu navegador não suporta a leitura em voz alta.');
+            }
+        }
+    </script>
+</body>
+</html>
